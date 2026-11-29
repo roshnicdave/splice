@@ -54,4 +54,8 @@ Normal expiration and local Ctrl-C are successful process exits. Losing the rela
 
 Go integration tests use TLS listeners and actual TCP services. The Python verifier separately launches the compiled CLI, a relay, hosts, guests, HTTP, and an echo service. No forwarding sockets or TLS handshakes are mocked.
 
-Cross-network connectivity, adverse-network testing, larger load, persistent relay identities, operator access control, and direct-path negotiation are follow-up work. There is no claim of anonymity or independent security validation.
+The relay privacy test records traffic after the outer TLS layer is decrypted. It confirms that session routing is visible while the access secret and application request and response markers are absent.
+
+`make verify-network` builds the Linux CLI and launches it in containers on two isolated Docker bridge networks. It first proves the guest cannot directly reach the host service, then verifies a 1 MiB transfer through a relay connected to both networks and checks host revocation. It removes its containers and networks. This check uses the official Python Alpine image for the HTTP service and probes.
+
+Public-internet connectivity through consumer routers, adverse-network testing, larger load, persistent relay identities, operator access control, and direct-path negotiation are follow-up work. There is no claim of anonymity or independent security validation.

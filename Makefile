@@ -1,4 +1,4 @@
-.PHONY: build check verify
+.PHONY: build check verify verify-network
 
 build:
 	go build -o bin/splice ./cmd/splice
@@ -10,3 +10,6 @@ check:
 
 verify: check
 	python3 scripts/verify.py
+
+verify-network:
+	python3 scripts/verify_network.py

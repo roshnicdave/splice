@@ -74,4 +74,15 @@ make verify
 - bad invitations, half-closes, expiry, revocation, shutdown
 - Linux and macOS CI
 
+With Docker or OrbStack running:
+
+```sh
+make verify-network
+```
+
+- host and guest on separate private Docker networks
+- verifies direct access is blocked, then transfers through the relay
+- checks host revocation; removes its containers and networks afterward
+- not a public-internet or consumer-router NAT test
+
 [Protocol and decisions](docs/design.md) · MIT
